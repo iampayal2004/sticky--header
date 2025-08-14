@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Impressive Sticky Header</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* Sticky Header */
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    background: transparent;
+  }
+
+  /* On scroll effect */
+  body.scrolled header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    padding: 10px 40px;
+  }
+
+  .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #0073e6;
+    transition: font-size 0.3s ease;
+  }
+
+  body.scrolled .logo {
+    font-size: 1.5em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  /* Underline animation */
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #0073e6;
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #0073e6;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  /* CTA Button */
+  .cta {
+    background: #0073e6;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .cta:hover {
+    background: #005bb5;
+    transform: translateY(-2px);
+  }
+
+  /* Mobile menu */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8em;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    nav.show {
+      display: flex;
+    }
+    .menu-toggle {
+      display: block;
+    }
+  }
+
+  /* Demo content */
+  .content {
+    height: 2000px;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MyBrand</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="nav-menu">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#" class="cta">Get Started</a>
+  </nav>
+</header>
+
+<div class="content">
+  <h1>Scroll Down</h1>
+  <p>This upgraded header has animations, a transparent-to-solid transition, and a responsive mobile menu.</p>
+</div>
+
+<script>
+  // Add shadow and shrink logo on scroll
+  window.addEventListener('scroll', () => {
+    document.body.classList.toggle('scrolled', window.scrollY > 0);
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('nav-menu').classList.toggle('show');
+  }
+</script>
+
+</body>
+</html>
